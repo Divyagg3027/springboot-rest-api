@@ -1,0 +1,147 @@
+
+.students-container {
+    padding: 35px;
+    min-height: 100vh;
+    background-color: #f4f6fb;
+    font-family: Arial, sans-serif;
+}
+
+.students-container h1 {
+    color: #172b50;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.students-subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* Student form */
+
+.student-form-card,
+.student-table-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.student-form-card h2,
+.student-table-card h2 {
+    color: #263f70;
+    margin-bottom: 22px;
+    font-size: 21px;
+}
+
+.student-form-card form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.student-form-card input,
+.student-form-card select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background-color: white;
+    color: #222;
+    font-size: 14px;
+}
+
+.student-form-card input:focus,
+.student-form-card select:focus {
+    outline: none;
+    border-color: #365da8;
+}
+
+.student-form-card button {
+    padding: 13px;
+    background-color: #263f70;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.student-form-card button:hover {
+    background-color: #172b50;
+}
+
+.student-form-card .cancel-button {
+    background-color: #777;
+}
+
+/* Student table */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.student-table-card table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.student-table-card th {
+    background-color: #263f70;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.student-table-card td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+}
+
+.student-table-card tr:hover {
+    background-color: #f7f9fd;
+}
+
+.edit-button,
+.delete-button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    margin-right: 7px;
+}
+
+.edit-button {
+    background-color: #2980b9;
+}
+
+.delete-button {
+    background-color: #e74c3c;
+}
+
+.students-error {
+    color: #c0392b;
+    background-color: #fdecea;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* Responsive design */
+
+@media (max-width: 650px) {
+
+    .students-container {
+        padding: 18px;
+    }
+
+    .student-form-card form {
+        grid-template-columns: 1fr;
+    }
+
+}

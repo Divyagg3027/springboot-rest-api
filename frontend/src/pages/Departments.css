@@ -1,0 +1,125 @@
+
+.departments-container {
+    padding: 35px;
+    min-height: 100vh;
+    background-color: #f4f6fb;
+    font-family: Arial, sans-serif;
+}
+
+.departments-container h1 {
+    color: #172b50;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.departments-subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* Add department form */
+
+.department-form-card,
+.department-list-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.department-form-card h2,
+.department-list-card h2 {
+    color: #263f70;
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.department-form-card form {
+    display: flex;
+    gap: 15px;
+}
+
+.department-form-card input {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    background-color: white;
+    color: #222;
+}
+
+.department-form-card input:focus {
+    outline: none;
+    border-color: #365da8;
+}
+
+.department-form-card button {
+    padding: 13px 22px;
+    background-color: #263f70;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.department-form-card button:hover {
+    background-color: #172b50;
+}
+
+/* Department table */
+
+.department-list-card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.department-list-card th {
+    background-color: #263f70;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.department-list-card td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+}
+
+.department-list-card tr:hover {
+    background-color: #f7f9fd;
+}
+
+/* Messages */
+
+.department-error {
+    color: #c0392b;
+    background-color: #fdecea;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.department-success {
+    color: #218838;
+    background-color: #e8f5e9;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+
+    .departments-container {
+        padding: 18px;
+    }
+
+    .department-form-card form {
+        flex-direction: column;
+    }
+
+}

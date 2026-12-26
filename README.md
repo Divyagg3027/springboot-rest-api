@@ -1,11 +1,12 @@
-# Student Management REST API
+# CampusFlow – Student Management System
 
-A secure RESTful web application developed using Java and Spring Boot as part of the **Rabtech Academy Internship (Tasks 04 & 05)**.
+A full-stack enterprise-style Student Management System developed using **Java, Spring Boot, React.js, and MySQL** as part of the **Rabtech Academy Internship (Tasks 04, 05 & 06)**.
 
-The application provides student and department management with MySQL database persistence, input validation, centralized exception handling, and JWT-based authentication and authorization.
+CampusFlow integrates a responsive React frontend with a secure Spring Boot REST API to manage students and departments. It includes JWT-based authentication, role-based authorization, centralized exception handling, and interactive API documentation using Swagger/OpenAPI.
 
 ## Technologies Used
 
+### Backend
 - Java 21
 - Spring Boot 3.5.14
 - Spring Security 6
@@ -17,12 +18,27 @@ The application provides student and department management with MySQL database p
 - JJWT 0.12.6
 - BCrypt Password Encoder
 - Jakarta Bean Validation
+- Springdoc OpenAPI
+
+### Frontend
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Axios
+- Vite
+- Browser Local Storage
+
+### Tools
+- Visual Studio Code
+- MySQL Workbench
 - Postman
+- Swagger UI
+- Git and GitHub
 
 ## Features
 
 ### Task 04 – Student Management REST API
-
 - Create, retrieve, update, and delete student records.
 - Manage departments.
 - Establish a Many-to-One relationship between students and departments.
@@ -33,7 +49,6 @@ The application provides student and department management with MySQL database p
 - Centralized exception handling using `@RestControllerAdvice`.
 
 ### Task 05 – Spring Security 6 with JWT Authentication
-
 - User registration and login.
 - Secure password storage using BCrypt encryption.
 - Custom `UserDetailsService` implementation.
@@ -43,6 +58,51 @@ The application provides student and department management with MySQL database p
 - Role-based authorization for USER and ADMIN.
 - Custom authentication entry point for unauthorized requests.
 - Custom JSON responses for HTTP 401 and 403 errors.
+
+### Task 06 – Enterprise Java Full Stack Capstone Project
+- Developed a responsive React frontend named **CampusFlow**.
+- Integrated the React frontend with Spring Boot REST APIs using Axios.
+- Implemented a login interface with JWT authentication.
+- Stored the authentication token in browser Local Storage.
+- Automatically attached JWT tokens to protected API requests using Axios interceptors.
+- Developed a dashboard with navigation for Students and Departments.
+- Implemented student CRUD operations through the frontend.
+- Implemented department creation and retrieval through the frontend.
+- Integrated department selection into student management.
+- Implemented centralized exception handling using `@RestControllerAdvice` and `@ExceptionHandler`.
+- Integrated Swagger UI and OpenAPI documentation.
+- Configured JWT Bearer Authentication in Swagger.
+- Maintained role-based access for ADMIN endpoints.
+
+## Project Architecture
+
+```text
+                 USER
+                  |
+                  v
+          React.js Frontend
+             (Vite)
+                  |
+                  v
+          Axios API Service
+                  |
+                  v
+        Spring Boot REST API
+                  |
+          Spring Security
+                  |
+          JWT Authentication
+                  |
+          Service Layer
+                  |
+          Repository Layer
+                  |
+                  v
+             MySQL DB
+
+       Swagger UI / OpenAPI
+       API Documentation
+```
 
 ## Project Structure
 
@@ -59,12 +119,25 @@ springboot-rest-api/
 │   │   │   ├── exception/
 │   │   │   ├── repository/
 │   │   │   ├── security/
+│   │   │   │   ├── JwtAuthenticationFilter.java
+│   │   │   │   ├── JwtService.java
+│   │   │   │   ├── SecurityConfig.java
+│   │   │   │   └── OpenAPIConfig.java
 │   │   │   └── service/
 │   │   │
 │   │   └── resources/
 │   │       └── application.properties
 │   │
 │   └── test/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── public/
+│   └── package.json
 │
 ├── Rabtech_Task5_Postman_Collection.json
 ├── pom.xml
@@ -82,7 +155,7 @@ Create the MySQL database:
 CREATE DATABASE student_management;
 ```
 
-Configure the database in `src/main/resources/application.properties`:
+Configure `src/main/resources/application.properties`:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/student_management
@@ -96,10 +169,10 @@ spring.jpa.properties.hibernate.format_sql=true
 jwt.secret=${JWT_SECRET}
 ```
 
-Set the following environment variables before running the application:
+Set the following environment variables before running the backend:
 
 - `DB_PASSWORD` – Your local MySQL password.
-- `JWT_SECRET` – A Base64-encoded secret key of at least 32 bytes.
+- `JWT_SECRET` – A secure Base64-encoded secret key.
 
 **Security Note:** Never commit actual database passwords, JWT secret keys, or authentication tokens to GitHub.
 
@@ -130,26 +203,41 @@ Set the following environment variables before running the application:
 | POST | `/api/auth/register` | Register a new user |
 | POST | `/api/auth/login` | Authenticate user and generate JWT |
 
-Registration and login endpoints are publicly accessible.
-
 ### Admin API
 
 | Method | Endpoint | Authorization |
 |---|---|---|
 | GET | `/api/admin/dashboard` | ADMIN role only |
 
-All other protected endpoints require a valid JWT Bearer token.
+All protected endpoints require a valid JWT Bearer token.
+
+## Swagger / OpenAPI Documentation
+
+CampusFlow uses Springdoc OpenAPI to generate interactive REST API documentation.
+
+After starting the backend, access:
+
+**Swagger UI:** http://localhost:8080/swagger-ui.html
+
+**OpenAPI JSON:** http://localhost:8080/v3/api-docs
+
+Swagger provides:
+- Documentation for Student, Department, Authentication, and Admin controllers.
+- Request and response schemas.
+- Interactive endpoint testing.
+- JWT Bearer Authentication using the Authorize option.
 
 ## Authentication Workflow
 
 1. A user registers using the registration API.
-2. The password is encrypted using BCrypt before storing it in the database.
+2. The password is encrypted using BCrypt before storing it in MySQL.
 3. The user logs in using their username and password.
 4. Spring Security authenticates the credentials.
 5. The application generates a signed JWT token.
-6. The client sends the token in the Authorization header for protected requests.
-7. The JWT filter validates the token and establishes the authenticated security context.
-8. Spring Security checks the user's role before granting access to restricted endpoints.
+6. The React frontend stores the token in Local Storage.
+7. Axios automatically attaches the token to protected API requests.
+8. The JWT filter validates the token and establishes the authenticated security context.
+9. Spring Security checks the user's role before granting access to restricted endpoints.
 
 Authorization header format:
 
@@ -157,15 +245,24 @@ Authorization header format:
 Authorization: Bearer <JWT_TOKEN>
 ```
 
-## HTTP Security Responses
+## Global Exception Handling
 
-| Status Code | Meaning |
-|---|---|
-| 200 OK | Request successful |
-| 401 Unauthorized | Missing or invalid authentication |
-| 403 Forbidden | Authenticated user does not have sufficient permissions |
+The application uses `@RestControllerAdvice` and `@ExceptionHandler` to handle exceptions centrally.
+
+Implemented exception scenarios include:
+
+- Invalid request validation – HTTP 400 Bad Request.
+- Missing student or department resources – HTTP 404 Not Found.
+- Missing or invalid authentication – HTTP 401 Unauthorized.
+- Insufficient user permissions – HTTP 403 Forbidden.
 
 ## How to Run the Project
+
+### Prerequisites
+- Java 21
+- MySQL 8
+- Node.js and npm
+- Git
 
 ### 1. Clone the repository
 
@@ -189,42 +286,63 @@ CREATE DATABASE student_management;
 
 Set `DB_PASSWORD` and `JWT_SECRET` in your local environment.
 
-### 5. Compile the application
+### 5. Start the Spring Boot backend
 
-On Windows:
-
-```powershell
-.\mvnw.cmd clean compile
-```
-
-### 6. Run the application
+On Windows PowerShell:
 
 ```powershell
+.\mvnw.cmd clean install
 .\mvnw.cmd spring-boot:run
 ```
 
-The application runs at:
+Backend URL:
 
-`http://localhost:8080`
+http://localhost:8080
 
-## Postman Testing
+### 6. Start the React frontend
 
-The project includes an exported Postman collection:
+Open a second terminal:
 
-`Rabtech_Task5_Postman_Collection.json`
+```powershell
+cd frontend
+```
 
-Import this file into Postman to test the authentication and authorization APIs.
+Install dependencies:
 
-The following scenarios were tested successfully:
+```powershell
+D:\Nodejs\npm.cmd install
+```
 
-| Test Scenario | Expected Result |
+Start the frontend:
+
+```powershell
+D:\Nodejs\npm.cmd run dev
+```
+
+Frontend URL:
+
+http://localhost:5173
+
+Keep both the backend and frontend terminals running while using CampusFlow.
+
+## Testing
+
+The application was tested using Postman and Swagger UI.
+
+Verified scenarios include:
+
+| Test Scenario | Result |
 |---|---|
-| Register a user | 200 OK |
-| Login with valid credentials | 200 OK |
-| Access students API without token | 401 Unauthorized |
-| Access students API with valid token | 200 OK |
-| Access admin API using USER token | 403 Forbidden |
-| Access admin API using ADMIN token | 200 OK |
+| User registration and login | Successful |
+| Student CRUD operations | Successful |
+| Department creation and retrieval | Successful |
+| JWT-protected Student API | 200 OK |
+| Missing student resource | 404 Not Found |
+| Invalid student request | 400 Bad Request |
+| Admin dashboard with ADMIN role | 200 OK |
+| Admin dashboard with USER role | 403 Forbidden |
+| Swagger API documentation | Accessible |
+| Swagger JWT authorization | Successful |
 
 ## Internship Details
 
@@ -233,6 +351,7 @@ The following scenarios were tested successfully:
 **Tasks Completed:**
 - Task 04 – Spring Boot REST API & Hibernate/JPA Persistence
 - Task 05 – Spring Security 6 & JWT Authentication
+- Task 06 – Enterprise Java Full Stack Capstone Project
 
 ## Author
 
@@ -242,4 +361,4 @@ GitHub: https://github.com/Divyagg3027
 
 ---
 
-*Developed as part of the Rabtech Academy Internship to demonstrate REST API development, database integration, authentication, and authorization using Java and Spring Boot.*
+*Developed as part of the Rabtech Academy Internship to demonstrate full-stack application development, REST API integration, database management, authentication, authorization, and API documentation using Java and modern web technologies.*

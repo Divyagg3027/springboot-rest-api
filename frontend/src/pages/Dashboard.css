@@ -1,0 +1,149 @@
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background-color: #172b50;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.sidebar-subtitle {
+    color: #b9c7df;
+    font-size: 12px;
+    margin-bottom: 40px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-item {
+    padding: 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    color: #dce5f5;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background-color: #365da8;
+    color: white;
+}
+
+/* Logout button */
+
+.logout-button {
+    margin-top: auto;
+    padding: 13px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.logout-button:hover {
+    background-color: #c0392b;
+}
+
+/* Main content */
+
+.dashboard-main {
+    flex: 1;
+    padding: 40px;
+}
+
+.dashboard-header {
+    margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+    color: #172b50;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #777;
+}
+
+/* Welcome section */
+
+.welcome-section {
+    background: linear-gradient(120deg, #263f70, #4776c5);
+    color: white;
+    padding: 35px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.welcome-section h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    color: #e2eafa;
+}
+
+/* Dashboard cards */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.dashboard-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-card h3 {
+    color: #263f70;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    color: #777;
+    line-height: 1.6;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 180px;
+    }
+
+    .dashboard-main {
+        padding: 20px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+}
